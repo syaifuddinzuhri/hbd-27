@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>HBD Sayang ✨</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Dancing+Script:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #020617;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        color: #f8fafc;
+        height: 100vh;
+        width: 100vw;
+      }
+      .font-cursive {
+        font-family: "Dancing Script", cursive;
+      }
+
+      .step {
+        display: none !important;
+        opacity: 0;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1.5rem;
+      }
+
+      .step.active {
+        display: flex !important;
+        opacity: 1;
+        z-index: 50;
+      }
+
+      .glass {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 2rem;
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .polaroid {
+        background: white;
+        padding: 6px 6px 15px 6px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        transform: rotate(var(--tw-rotate));
+      }
+
+      .glow-text {
+        text-shadow: 0 0 15px rgba(236, 72, 153, 0.6);
+      }
+      .floating {
+        animation: float 3s ease-in-out infinite;
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Background -->
+    <div
+      class="fixed inset-0 -z-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-slate-900 via-black to-slate-950"
+    ></div>
+    <div id="stars" class="fixed inset-0 -z-10"></div>
+
+    <!-- STEP 1 -->
+    <div id="step1" class="step active">
+      <div class="mb-8 text-7xl floating">🌹</div>
+      <h2
+        class="text-xl tracking-[0.2em] uppercase mb-4 text-pink-500 glow-text"
+      >
+        Haloo Sayang...
+      </h2>
+      <p class="text-slate-400 mb-10 italic">
+        Ada sesuatu yang ingin aku sampaikan.
+      </p>
+      <button
+        onclick="changeStep(2)"
+        class="glass py-4 border border-pink-500/30 active:scale-90 text-sm"
+      >
+        Klik di sini ✨
+      </button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" class="step">
+      <div class="mb-8 text-5xl">⏳</div>
+      <h2 class="text-xl font-semibold mb-6">Waktu terasa cepat...</h2>
+      <p class="text-slate-400 mb-10 italic px-4 leading-relaxed">
+        "Melewati hari demi hari bersamamu adalah bagian favorit dalam hidupku."
+      </p>
+      <button
+        onclick="changeStep(3)"
+        class="text-pink-400 font-bold tracking-widest text-xs uppercase"
+      >
+        Lanjutkan →
+      </button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" class="step">
+      <div class="mb-8 text-5xl">🧸</div>
+      <h2 class="text-xl font-semibold mb-6">Terima kasih, ya...</h2>
+      <p class="text-slate-400 mb-10 italic px-4 leading-relaxed">
+        "Terima kasih sudah bersabar, sudah bertahan, dan sudah menjadi alasanku
+        tersenyum."
+      </p>
+      <button
+        onclick="changeStep(4)"
+        class="text-pink-400 font-bold tracking-widest text-xs uppercase"
+      >
+        Terus? →
+      </button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div id="step4" class="step">
+      <div class="mb-8 text-6xl">🤍</div>
+      <h2 class="text-xl font-semibold mb-6">Harapanku...</h2>
+      <p class="text-slate-400 mb-10 italic px-4 leading-relaxed">
+        "Aku ingin kita bisa menyimpan setiap tawa kita selamanya..."
+      </p>
+      <button
+        onclick="changeStep(5)"
+        class="text-pink-400 font-bold tracking-widest text-xs uppercase"
+      >
+        Lihat Kenangan Kita →
+      </button>
+    </div>
+
+    <!-- STEP 5: GALERI FOTO (NEW) -->
+    <div id="step5" class="step">
+      <h2
+        class="text-lg font-semibold mb-8 text-pink-400 uppercase tracking-widest"
+      >
+        Memories With You
+      </h2>
+      <div
+        class="grid grid-cols-2 gap-4 w-full max-w-[300px] mb-10"
+        id="gallery"
+      >
+        <!-- Foto 1 -->
+        <div class="polaroid -rotate-6 scale-90 opacity-0">
+          <img
+            src="/images/img-1.jpeg"
+            class="w-full h-24 object-cover"
+          />
+        </div>
+        <!-- Foto 2 -->
+        <div class="polaroid rotate-12 scale-90 opacity-0">
+          <img
+            src="/images/img-2.jpeg"
+            class="w-full h-24 object-cover"
+          />
+        </div>
+        <!-- Foto 3 -->
+        <div class="polaroid rotate-3 scale-90 opacity-0">
+          <img
+            src="/images/img-3.jpeg"
+            class="w-full h-24 object-cover"
+          />
+        </div>
+        <!-- Foto 4 -->
+        <div class="polaroid -rotate-12 scale-90 opacity-0">
+          <img
+            src="/images/img-4.jpeg"
+            class="w-full h-24 object-cover"
+          />
+        </div>
+      </div>
+      <button
+        onclick="changeStep(6)"
+        class="text-slate-400 font-bold tracking-widest text-xs uppercase underline"
+      >
+        Dan akhirnya...
+      </button>
+    </div>
+
+    <!-- STEP 6 -->
+    <div id="step6" class="step">
+      <div class="mb-8 text-8xl animate-bounce">🎂</div>
+      <h2 class="text-3xl font-bold mb-4 glow-text">HARI INI HARIMU!</h2>
+      <p class="text-slate-300 mb-10 italic px-6">
+        Hari yang paling spesial buat dunia, karena kamu lahir di hari ini.
+      </p>
+      <button
+        onclick="changeStep(7, true)"
+        class="bg-gradient-to-r from-pink-600 to-purple-600 px-12 py-4 rounded-full font-bold shadow-xl active:scale-90"
+      >
+        KLIK UNTUK KEJUTAN
+      </button>
+    </div>
+
+    <!-- STEP 7 -->
+    <div id="step7" class="step">
+      <div class="glass p-6 shadow-2xl relative">
+        <div
+          class="w-40 h-40 mx-auto mb-8 rounded-2xl overflow-hidden border-4 border-white/20 rotate-3"
+          id="photo-frame"
+        >
+          <img
+            src="/images/img-main.jpeg"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <h1 class="text-4xl font-cursive text-pink-500 mb-1 glow-text">
+          Happy Birthday!
+        </h1>
+        <h3 class="text-lg font-bold tracking-widest mb-4 uppercase">
+          Sayangku ❤️
+        </h3>
+        <div
+          class="space-y-2 text-[12px] text-slate-300 italic px-2"
+          id="wishes"
+        >
+          <p>"Semoga sehat & bahagia selalu,"</p>
+          <p>"Semakin dewasa & bijaksana,"</p>
+          <p>"Aku selalu mendoakanmu."</p>
+        </div>
+        <button
+          onclick="changeStep(8)"
+          class="mt-10 bg-white/10 px-6 py-2 rounded-full text-[10px] tracking-widest uppercase border border-white/10"
+        >
+          Tapi ada kado dariku... 🎁
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 8 -->
+    <div id="step8" class="step">
+      <div class="mb-6 text-6xl floating">🎁</div>
+      <div class="w-full max-w-[300px] flex flex-col space-y-6">
+        <p class="text-slate-400 italic text-sm">Maaf ya sayang...</p>
+        <h2 class="text-lg font-medium px-2">
+          Aku belum bisa kasih kamu
+          <span class="text-pink-500 font-bold">kado mewah</span> tahun ini.
+        </h2>
+        <div
+          id="final-reveal"
+          class="opacity-0 translate-y-10 space-y-6 pt-4 transition-all duration-1000"
+        >
+          <p
+            class="text-[10px] text-slate-500 tracking-[0.3em] uppercase font-bold"
+          >
+            Tapi aku janji satu hal...
+          </p>
+          <h1
+            class="text-2xl font-cursive text-white glow-text px-2 leading-snug"
+          >
+            "Insyaallah, kado spesial nanti adalah aku yang datang untuk
+            melamarmu."
+          </h1>
+          <div class="text-6xl pt-4 floating">💍</div>
+        </div>
+      </div>
+
+      <!-- FOOTER DENGAN NAMA KAMU -->
+      <div class="mt-16 flex flex-col items-center">
+        <p class="text-[9px] tracking-[0.5em] opacity-30 uppercase mb-2">
+          I Love You So Much
+        </p>
+        <p
+          class="text-pink-400 font-semibold tracking-widest italic text-sm animate-pulse"
+        >
+          - Syaifuddin Zuhri -
+        </p>
+      </div>
+    </div>
+
+    <script>
+      function changeStep(nextStepNum, isBirthday = false) {
+        const current = document.querySelector(".step.active");
+        const next = document.getElementById("step" + nextStepNum);
+
+        gsap.to(current, {
+          duration: 0.4,
+          opacity: 0,
+          y: -20,
+          onComplete: () => {
+            document.querySelectorAll(".step").forEach((s) => {
+              s.classList.remove("active");
+              s.style.display = "none";
+            });
+
+            next.style.display = "flex";
+            setTimeout(() => {
+              next.classList.add("active");
+              gsap.fromTo(
+                next,
+                { opacity: 0, y: 20 },
+                { duration: 0.5, opacity: 1, y: 0 },
+              );
+
+              if (nextStepNum === 5) animateGallery();
+              if (isBirthday) celebrate();
+              if (nextStepNum === 7) animateCard();
+              if (nextStepNum === 8) animateFinal();
+            }, 50);
+          },
+        });
+      }
+
+      function animateGallery() {
+        gsap.to("#gallery .polaroid", {
+          duration: 0.8,
+          opacity: 1,
+          scale: 1,
+          stagger: 0.2,
+          ease: "back.out(1.7)",
+        });
+      }
+
+      function animateCard() {
+        gsap.from("#photo-frame", {
+          duration: 1,
+          scale: 0,
+          rotation: -10,
+          ease: "back.out(1.7)",
+        });
+        gsap.from("#wishes p", {
+          duration: 0.8,
+          opacity: 0,
+          x: -20,
+          stagger: 0.3,
+          delay: 0.5,
+        });
+      }
+
+      function animateFinal() {
+        setTimeout(() => {
+          const fr = document.getElementById("final-reveal");
+          fr.classList.remove("opacity-0", "translate-y-10");
+          fr.classList.add("opacity-1", "translate-y-0");
+        }, 1500);
+      }
+
+      function celebrate() {
+        const end = Date.now() + 3000;
+        (function frame() {
+          confetti({
+            particleCount: 3,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors: ["#ec4899", "#ffffff"],
+          });
+          confetti({
+            particleCount: 3,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors: ["#ec4899", "#ffffff"],
+          });
+          if (Date.now() < end) requestAnimationFrame(frame);
+        })();
+      }
+
+      // Bintang Latar Belakang
+      const stars = document.getElementById("stars");
+      for (let i = 0; i < 30; i++) {
+        const s = document.createElement("div");
+        s.className = "absolute bg-white rounded-full opacity-20";
+        const size = Math.random() * 2 + "px";
+        s.style.width = size;
+        s.style.height = size;
+        s.style.top = Math.random() * 100 + "%";
+        s.style.left = Math.random() * 100 + "%";
+        stars.appendChild(s);
+      }
+    </script>
+  </body>
+</html>
